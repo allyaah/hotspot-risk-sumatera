@@ -1,0 +1,8 @@
+# Lingkungan sistem web (PP_BENAR_REVISI). Python 3.12.
+# xgboost: versi yang tercatat di berkas model JSON (xgb_h1/h3/h7.json).
+xgboost==3.4.1
+flask>=3.0
+numpy
+# Pustaka notebook pelatihan (pandas, scikit-learn, TensorFlow/PyTorch, dll.):
+# tempel keluaran `python scripts/print_environment.py` dari lingkungan notebook di README bagian 4,
+# lalu pin versinya di sini.

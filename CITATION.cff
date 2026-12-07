@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Hotspot risk prediction system for Sumatra (XGBoost): code, trained models, and web interface"
+authors:
+  - family-names: "Hayatri"
+    given-names: "Allya"
+# Setelah release Zenodo dibuat, tambahkan:
+# doi: "10.5281/zenodo.XXXXXXX"
+# version: "1.0.0"
+# date-released: "YYYY-MM-DD"
+# repository-code: "https://github.com/<USERNAME>/hotspot-risk-sumatera"

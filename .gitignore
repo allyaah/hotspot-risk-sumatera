@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# data mentah tidak diunggah (lihat data/README.md)
+data/*
+!data/README.md
+
+# hasil notebook (dibuat saat dijalankan)
+outputs/

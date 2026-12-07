@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrediksiRisiko · Karhutla Sumatera</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#1f4d2b;--pri2:#2d6a3f;--bg:#f2f5ec;--line:#d9e0d2;--mute:#5b6a5d;--soft:#e9f0e3;--r0:#2f8f4e;--r1:#d19a1a;--r2:#c0392b;--s:1}
+@media(min-height:800px){:root{--s:1.12}}@media(min-height:880px){:root{--s:1.25}}@media(min-height:1000px){:root{--s:1.4}}
+@media(max-height:690px){:root{--s:.94}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:#16241a;font:calc(12.5px*var(--s))/1.38 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;overflow:hidden}
+aside{width:19em;flex:none;background:#fbfcf8;border-right:1px solid var(--line);padding:1.4em 1.1em;display:flex;flex-direction:column;gap:1.4em}
+.brand b{display:block;font-size:1.6em;color:var(--pri);letter-spacing:-.2px}.brand small{font-size:.8em;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:.8em;padding:.85em 1em;border-radius:.6em;background:#e3ecdb;color:var(--pri);font-weight:600;border-right:3px solid var(--pri)}
+.side-foot{margin-top:auto;font-size:.84em;color:var(--mute);line-height:1.35}
+main{flex:1;min-width:0;padding:1.1em 1.75em 1.1em;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:.8em;overflow:auto}
+h1{margin:0;font-size:1.85em;line-height:1.15;color:var(--pri);letter-spacing:-.4px}.sub{color:var(--mute);margin-top:.15em}
+.card{background:#fff;border:1px solid var(--line);border-radius:.8em;padding:.95em 1.2em}
+.ct{display:flex;align-items:center;gap:.6em;font-weight:700;font-size:1.08em;margin-bottom:.6em}.ct svg{flex:none;width:1.25em;height:1.25em}
+.lbl{font:600 .76em 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+label{display:block;font:600 .8em 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:#3c4d40;margin-bottom:.3em}label i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--mute);font-family:Inter;font-weight:500}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#f3f5ef;border-radius:.55em;padding:.55em .7em;font:inherit;color:#16241a}
+input:focus,select:focus,textarea:focus{outline:2px solid #a9cdb0;background:#fff}
+textarea{font-family:'JetBrains Mono',monospace;font-size:.84em;line-height:1.35;height:100%;min-height:3.4em;resize:none}
+#f{display:grid;grid-template-rows:auto auto auto minmax(3.6em,1fr) auto auto auto;gap:0}
+.g3{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:1em}.g2{display:grid;grid-template-columns:1fr 1fr;gap:1em;min-height:0}.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:.8em}
+.g2>div{display:flex;flex-direction:column;min-height:0}.g2>div textarea{flex:1}
+.h{font-size:.8em;line-height:1.2;color:var(--mute);margin-top:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnt{float:right;color:var(--pri2)}
+.seg{display:flex;background:#f3f5ef;border:1px solid var(--line);border-radius:.55em;overflow:hidden}.seg label{flex:1;margin:0;text-align:center;padding:.55em 0;cursor:pointer;font:600 .92em Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
+.seg input{display:none}.seg input:checked+span{display:block;background:var(--pri);color:#fff;margin:-.55em 0;padding:.55em 0}
+.row{margin-top:.65em}.btn{display:flex;gap:.65em;margin-top:.8em}
+button{font:700 .96em Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:.65em;border:1px solid var(--pri);padding:.75em 1.1em;cursor:pointer}
+.go{flex:1;background:var(--pri);color:#fff}.go:hover{background:var(--pri2)}.clr{background:#fff;color:var(--pri);padding:.75em 1.5em}
+.err{color:#b3261e;font-size:.92em;margin-top:.35em}.err:empty{display:none}
+#slot{min-height:0;display:flex}#slot>*{flex:1;min-height:0}#slot>#how{flex:none;align-self:flex-start;width:100%}
+#res{display:grid;grid-template-columns:1fr 1.15fr 1.05fr;gap:.95em}#res>.card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2em;align-items:start}#how{display:block}.step{display:flex;gap:.75em;align-items:flex-start}.step span{flex:none;width:2em;height:2em;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.92em}
+.step b{display:block;font-size:1em}.step p{margin:.15em 0 0;color:var(--mute);font-size:.9em;line-height:1.35}
+.rk{text-align:center;justify-content:space-between}.rk .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.45em}.rk .bar{font-size:1em;margin:.45em 0}
+.ico{width:3.6em;height:3.6em;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:#fff}.ico svg{width:2.1em;height:2.1em}
+.pill{display:inline-block;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:.45em 1.5em;font-size:1.4em;margin:.35em auto}
+.c0{background:var(--r0)}.c1{background:var(--r1)}.c2{background:var(--r2)}.p0{background:#d6efdb;color:#17602f}.p1{background:#fbeccb;color:#7a5600}.p2{background:#f8d9d4;color:#8f1d12}
+.big{font-size:3.2em;font-weight:700;line-height:1.1}
+.bar{display:grid;grid-template-columns:3.6em 1fr 3.2em;gap:.5em;align-items:center;font-size:.92em;margin:.25em 0;text-align:left}.bar .t{height:.55em;background:#eef1e8;border-radius:4px;overflow:hidden}.bar .t div{height:100%}
+.gl{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.gb{display:grid;grid-template-columns:9.5em 1fr 2.8em;gap:.5em;align-items:center;font-size:.95em}.tr{height:.7em;background:#eef1e8;border-radius:4px;position:relative}.tr>div{position:absolute;top:0;height:100%;border-radius:4px}
+.fx{display:flex;justify-content:space-between;align-items:center;padding:.4em .7em;margin-top:.3em;border-radius:.5em;font-size:.95em}.fx b{font:700 .72em 'JetBrains Mono',monospace;letter-spacing:.05em;padding:.2em .5em;border-radius:4px;color:#fff}
+.up{background:#fbeceb}.up b{background:var(--r2)}.dn{background:#eaf4ec}.dn b{background:var(--r0)}
+.fl{margin-top:.5em}.kv{margin-top:.8em;border-top:1px dashed var(--line);flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.kv div{display:flex;justify-content:space-between;font-size:.95em;padding:.15em 0}.kv span{color:var(--mute)}.kv b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.92em}
+.ins{color:#2e3d31;font-size:1em;line-height:1.5}.ins b{color:var(--pri)}
+.link{background:none;border:none;color:var(--pri2);padding:0;font:600 .95em Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
+.mi{margin-top:auto;padding-top:.6em;font:.84em 'JetBrains Mono',monospace;color:var(--mute)}
+.warn{background:#fff3d6;border-radius:.5em;padding:.3em .6em;font-size:.88em;margin-top:.3em}
+#modal{display:none;position:fixed;inset:0;background:#0007;place-items:center;z-index:9}#modal.on{display:grid}
+#modal .box{background:#fff;border-radius:12px;width:min(640px,92vw);max-height:80vh;overflow:auto;padding:16px 18px;font-size:13px}
+#modal table{width:100%;border-collapse:collapse;font-size:12px}#modal td{padding:3px 4px;border-bottom:1px solid #eef1e8}#modal td:last-child{text-align:right;font-family:'JetBrains Mono',monospace}
+@media(max-height:700px){.sub{display:none}}
+@media(max-width:1000px){body{overflow:auto}aside{display:none}#res,.how,.g6,.g3,.g2{grid-template-columns:1fr}main{display:block}}
+</style></head><body>
+<aside><div class="brand"><b>PrediksiRisiko</b><small>Karhutla Sumatera</small></div>
+<div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Predictions</div>
+<div class="side-foot">Model XGBoost<br>H+1 · H+3 · H+7<br>Data 2012–2020</div></aside>
+<main>
+<div><h1>Prediksi Risiko Karhutla</h1><div class="sub">Masukkan data terbaru dari provinsi yang ingin diprediksi (11 input). Sistem menghitung {{ n_features }} fitur model secara otomatis.</div></div>
+<form id="f" class="card" onsubmit="return run(event)">
+<div class="ct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Parameter Prediksi</div>
+<div class="g3"><div><label>Provinsi Sumatera</label><select name="province">{% for p in provs %}<option>{{ p }}</option>{% endfor %}</select></div>
+<div><label>Tanggal data terakhir</label><input type="date" name="date" value="{{ today }}" required></div>
+<div><label>Prediksi untuk</label><div class="seg"><label><input type="radio" name="horizon" value="1" checked><span>Besok</span></label><label><input type="radio" name="horizon" value="3"><span>3 hari lagi</span></label><label><input type="radio" name="horizon" value="7"><span>7 hari lagi</span></label></div></div></div>
+<div class="g2 row"><div><label>Titik panas per hari <i>(60 hari terakhir)</i><span class="cnt" id="c1">0/60</span></label><textarea name="hotspot_series" id="hs" placeholder="Satu angka per hari, urut dari hari TERLAMA sampai hari terakhir. Boleh dipisah koma, spasi, atau baris baru (tempel dari Excel). Hari tanpa titik panas isi 0."></textarea></div>
+<div><label>Curah hujan per hari, mm <i>(60–90 hari terakhir)</i><span class="cnt" id="c2">0</span></label><textarea name="rain_series" id="rr" placeholder="Satu angka per hari (mm), urut dari hari TERLAMA sampai hari terakhir. Hari tanpa hujan isi 0. Dipakai menghitung hujan 7/30/60 hari dan jumlah hari kering."></textarea></div></div>
+<div class="g6 row">
+<div><label>Suhu (°C)</label><input type="number" step="any" name="TAVG" required><div class="h">rata-rata hari terakhir</div></div>
+<div><label>Kelembapan (%)</label><input type="number" step="any" name="RH_AVG" required><div class="h">rata-rata hari terakhir</div></div>
+<div><label>Penyinaran (jam)</label><input type="number" step="any" name="SS" required><div class="h">lama matahari bersinar</div></div>
+<div><label>Angin (m/s)</label><input type="number" step="any" name="FF_AVG" required><div class="h">rata-rata hari terakhir</div></div>
+<div><label>ENSO (°C)</label><input type="number" step="any" name="ENSO" required><div class="h" title="Anomali Niño 3.4 bulan lalu. Positif = El Niño">Niño 3.4 bulan lalu (+ El Niño)</div></div>
+<div><label>IOD (°C)</label><input type="number" step="any" name="IOD" required><div class="h" title="Dipole Mode Index bulan lalu. Positif = IOD positif">DMI bulan lalu (+ IOD positif)</div></div></div>
+<div class="err" id="err"></div>
+<div class="btn"><button class="go" type="submit">Jalankan Prediksi</button><button class="clr" type="button" onclick="clr()">Hapus</button></div>
+</form>
+<section id="slot">
+<div class="card" id="how"><div class="ct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="M8 6h6a4 4 0 014 4M8 18h6a4 4 0 004-4"/></svg>Cara Kerja Sistem</div>
+<div class="how"><div class="step"><span>1</span><div><b>Hitung fitur</b><p>31 fitur dihitung dari data harian dengan rumus yang sama seperti saat pelatihan.</p></div></div>
+<div class="step"><span>2</span><div><b>Model XGBoost</b><p>Model hasil pelatihan ({% for h,i in info.items() %}{{ i.file }}{{ ', ' if not loop.last }}{% endfor %}) memberi skor tiap kelas.</p></div></div>
+<div class="step"><span>3</span><div><b>Skala kelas</b><p>Skor disesuaikan dengan skala kelas hasil validasi untuk menentukan kelas risiko.</p></div></div>
+<div class="step"><span>4</span><div><b>Penjelasan</b><p>TreeSHAP menunjukkan kelompok data yang paling mempengaruhi hasil.</p></div></div></div></div>
+</section>
+</main>
+<div id="modal" onclick="if(event.target==this)this.classList.remove('on')"><div class="box"><div class="ct">Detail Fitur Input <span id="mn" style="font-weight:400;color:var(--mute)"></span></div><table id="mt"></table></div></div>
+<script>
+const f=document.getElementById('f'),COL=['#2f8f4e','#d19a1a','#c0392b'];let HOW=document.getElementById('slot').innerHTML;
+const n=id=>document.getElementById(id).value.split(/[\s,;]+/).filter(x=>x!=='').length;
+['hs','rr'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{document.getElementById('c1').textContent=n('hs')+'/60';document.getElementById('c2').textContent=n('rr');}));
+function clr(){f.reset();document.getElementById('c1').textContent='0/60';document.getElementById('c2').textContent='0';document.getElementById('err').textContent='';document.getElementById('slot').innerHTML=HOW;}
+async function run(e){e.preventDefault();const d={};new FormData(f).forEach((v,k)=>d[k]=v);document.getElementById('err').textContent='';
+ const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+ if(!j.ok){document.getElementById('err').textContent=j.error;return false;} show(j,d);return false;}
+function openD(){document.getElementById('modal').classList.add('on');}
+function show(j,d){const s=j.score,names=['Rendah','Sedang','Tinggi'],ord=[2,1,0],mx=Math.max(...j.groups.map(g=>Math.abs(g.shap)))||1,up=j.features.slice(0,3);
+ const icon=j.cls==0?'<path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M12 7v6M12 17v.01" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+ document.getElementById('mt').innerHTML=Object.entries(j.used).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');document.getElementById('mn').textContent='('+j.n_inputs+' input → '+j.n_features+' fitur: '+(Object.keys(j.used).length-1)+' fitur numerik + 10 fitur provinsi one-hot)';
+ document.getElementById('slot').innerHTML=`<div id="res">
+ <div class="card rk"><div class="lbl">Tingkat risiko · ${d.province} · ${j.target}</div><div class="mid"><div class="ico c${j.cls}"><svg viewBox="0 0 24 24">${icon}</svg></div>
+  <div><span class="pill p${j.cls}">RISIKO ${j.label_id.toUpperCase()}</span></div><div class="lbl">Skor model kelas ${j.label_id.toLowerCase()}</div><div class="big">${(s[j.label_id]*100).toFixed(1)}%</div></div>
+  <div>${ord.map(i=>`<div class="bar"><span>${names[i]}</span><div class="t"><div style="width:${s[names[i]]*100}%;background:${COL[i]}"></div></div><span>${(s[names[i]]*100).toFixed(1)}%</span></div>`).join('')}</div>${j.warn.length?`<div class="warn">${j.warn.join('; ')}</div>`:''}</div>
+ <div class="card"><div class="ct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg>Faktor Utama Prediksi</div>
+  <div class="gl">${j.groups.map(g=>{const w=Math.abs(g.shap)/mx*50,p=g.shap>=0;return `<div class="gb"><span>${g.name}</span><div class="tr"><div style="${p?'left:50%':'right:50%'};width:${w}%;background:${p?COL[2]:COL[0]}"></div><div style="left:50%;width:1px;background:#8a948b"></div></div><span style="font:600 10.5px 'JetBrains Mono'">${g.share.toFixed(0)}%</span></div>`}).join('')}</div>
+  <div class="fl">${up.map(x=>`<div class="fx ${x.shap>=0?'up':'dn'}"><span>${x.name}</span><b>${x.shap>=0?'NAIK':'TURUN'}</b></div>`).join('')}</div></div>
+ <div class="card"><div class="ct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V15h8v-1.5A6 6 0 0012 3z"/></svg>Insight Analisis</div>
+  <div class="ins">${j.narrative}</div>
+  <div class="kv"><div><span>Provinsi</span><b>${d.province}</b></div><div><span>Data terakhir</span><b>${d.date}</b></div><div><span>Target prediksi</span><b>${j.target} (H+${j.horizon})</b></div><div><span>Skala kelas (R/S/T)</span><b>${j.scale.join(' / ')}</b></div><div><span>Macro-F1 validasi model</span><b>${j.val_f1}</b></div></div>
+  <div style="margin-top:.7em"><button type="button" class="link" onclick="openD()">Detail fitur: ${j.n_inputs} input → ${j.n_features} fitur model</button></div>
+  <div class="mi">${j.model} · ${j.trees} pohon · XGBoost</div></div></div>`;}
+</script></body></html>
